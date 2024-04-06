@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "529998805323",
+    "project_id": "hangout-2e994",
+    "storage_bucket": "hangout-2e994.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529998805323:android:ae712dbcee11a1e5c290ce",
+        "android_client_info": {
+          "package_name": "com.example.hangout"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbdmIZsTm7HiaXLZb_XVBNz76I5XieX9k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
