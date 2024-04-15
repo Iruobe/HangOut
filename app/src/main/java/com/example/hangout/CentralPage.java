@@ -110,22 +110,6 @@ public class CentralPage extends AppCompatActivity {
 
 
 
-    public static class HighlightDecorator implements DayViewDecorator {
-        private final int color = 0xFFFF0000; // ARGB format, equivalent to #FF0000 for red.
-
-        @Override
-        public boolean shouldDecorate(CalendarDay day) {
-            return day.getDay() == 1 || day.getDay() == 2 || day.getDay() == 3;
-        }
-
-        @Override
-        public void decorate(DayViewFacade view) {
-            view.setBackgroundDrawable(new ColorDrawable(color));
-        }
-    }
-
-
-
 //    public void addingDatesToDatabase(CalendarDay day){
 //        FirebaseFirestore db = FirebaseFirestore.getInstance();
 //        String dateinString = day.toString();//Format needs to be changed

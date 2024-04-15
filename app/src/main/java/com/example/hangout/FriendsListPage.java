@@ -78,11 +78,14 @@ public class FriendsListPage extends AppCompatActivity {
             }
         });
 
+        //onclick listener for displayed names
         View.OnClickListener textViewClickListener = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 TextView textView = (TextView) v;
+                String ClickedUserName = textView.getText().toString();
                 Log.d("TextViewClick", "Clicked: " + textView.getText());
+                AvailabilityDisplay(ClickedUserName);
             }
         };
 
@@ -108,6 +111,7 @@ public class FriendsListPage extends AppCompatActivity {
                     String fullname = document.getString("Email");
                     Log.d("SearchButton", "Search Query Success: " + fullname);
 
+
                 } else {
                     Log.d("FriendsListPage", "get failed with ", task.getException());
                 }
@@ -116,4 +120,43 @@ public class FriendsListPage extends AppCompatActivity {
         });
 
     }
+
+
+    //Function to check Availability
+    private void AvailabilityDisplay(String Username) {
+        Log.d("SearchButton", "Search Query: " + Username);
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        db.collection("HangoutUsers").document(Username).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                if (task.isSuccessful()) {
+                    DocumentSnapshot document = task.getResult();
+                    if (document.exists()) {
+                        Vector<String> AvailabilityCache = new Vector<>();
+                        // Loop to fetch each Availability field from the document
+                        for (int count = 1; count <= 10; count++) {
+                            String CountInString = String.valueOf(count);
+                            String fieldName = "Availibility" + CountInString;
+                            String AvailableDatesFromDatabase = document.getString(fieldName);
+                            if (AvailableDatesFromDatabase != null) {
+                                AvailabilityCache.add(AvailableDatesFromDatabase);
+                            } else {
+                                AvailabilityCache.add("Null"); // Add "Null" if the value is null
+                            }
+                        }
+
+                        // Log the entire contents of the AvailabilityCache
+                        Log.d("AvailabilityDisplay1", "Complete Availability Cache: " + AvailabilityCache);
+                    } else {
+                        Log.d("AvailabilityDisplay", "No such document");
+                    }
+                } else {
+                    Log.d("FriendsListPage", "get failed with ", task.getException());
+                }
+            }
+        });
+    }
+
+
 }
