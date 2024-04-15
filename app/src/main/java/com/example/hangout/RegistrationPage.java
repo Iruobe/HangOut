@@ -76,6 +76,9 @@ public class RegistrationPage extends AppCompatActivity {
                             users.put("Full Name", fullName);
                             users.put("Email", email);
                             users.put("Location", location);
+                            for (int i=1;i<=3;i++){
+                                users.put("Availibility"+String.valueOf(i),"null");
+                            }
 
                             // Add a new document with full name as ID
                             db.collection("HangoutUsers").document(fullName)

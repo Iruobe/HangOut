@@ -37,10 +37,12 @@
         android:layout_marginStart="4dp"
         android:layout_marginTop="104dp"
         android:layout_marginEnd="4dp"
+        android:animationCache="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:mcv_allowClickDaysOutsideCurrentMonth="false"
         app:mcv_selectionColor="#00F"
         app:mcv_selectionMode="multiple"
         app:mcv_showOtherDates="all" />
