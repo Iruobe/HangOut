@@ -2,11 +2,13 @@ package com.example.hangout;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CalendarView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.prolificinteractive.materialcalendarview.MaterialCalendarView;
@@ -51,7 +53,7 @@ public class CentralPage extends AppCompatActivity {
             }
         });
 
-        // Example button to process and log the selected dates
+        //button to process and log the selected dates
         Button buttonConfirmSelection = findViewById(R.id.button);
 
         buttonConfirmSelection.setOnClickListener(new View.OnClickListener() {
@@ -61,6 +63,16 @@ public class CentralPage extends AppCompatActivity {
                 for (CalendarDay day : selectedDates) {
                     Log.d("SelectedDate", day.getDate().toString());
                 }
+            }
+        });
+
+        //OnClickLister for page change for friends button
+        TextView customerRegistration = findViewById(R.id.FriendsButton);
+        customerRegistration.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v){
+                Intent intent = new Intent(CentralPage.this, FriendsListPage.class);
+                startActivity(intent);
             }
         });
 
